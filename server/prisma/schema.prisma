@@ -1,0 +1,102 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+enum UserRole {
+  student
+  admin
+  faculty
+}
+
+enum AttendanceStatus {
+  safe
+  warning
+  danger
+}
+
+model User {
+  id            Int            @id @default(autoincrement())
+  fullName      String         @map("full_name")
+  email         String         @unique
+  passwordHash  String         @map("password_hash")
+  universityId  String?        @map("university_id")
+  semester      Int?
+  department    String?
+  role          UserRole       @default(student)
+  createdAt     DateTime       @default(now()) @map("created_at")
+
+  subjects      Subject[]
+  attendance    Attendance[]
+  analytics     Analytics?
+  simulatorLogs SimulatorLog[]
+
+  @@map("users")
+}
+
+model Subject {
+  id          Int         @id @default(autoincrement())
+  subjectName String      @map("subject_name")
+  subjectCode String      @unique @map("subject_code")
+  semester    Int
+  department  String?
+  userId      Int         @map("user_id")
+
+  user         User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  attendance   Attendance[]
+  simulatorLog SimulatorLog[]
+
+  @@map("subjects")
+}
+
+model Attendance {
+  id                  Int              @id @default(autoincrement())
+  userId              Int              @map("user_id")
+  subjectId           Int              @map("subject_id")
+  attendedClasses     Int              @default(0) @map("attended_classes")
+  totalClasses        Int              @default(0) @map("total_classes")
+  attendancePercentage Float?          @map("attendance_percentage")
+  safeLeaves          Int              @default(0) @map("safe_leaves")
+  mustAttend          Int?             @map("must_attend")
+  status              AttendanceStatus @default(safe)
+  updatedAt           DateTime         @updatedAt @map("updated_at")
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  subject Subject @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, subjectId])
+  @@map("attendance")
+}
+
+model Analytics {
+  id              Int    @id @default(autoincrement())
+  userId          Int    @unique @map("user_id")
+  averageAttendance Float? @map("average_attendance")
+  highestSubject  String? @map("highest_subject")
+  lowestSubject   String? @map("lowest_subject")
+  safeCount       Int     @default(0) @map("safe_count")
+  warningCount    Int     @default(0) @map("warning_count")
+  dangerCount     Int     @default(0) @map("danger_count")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("analytics")
+}
+
+model SimulatorLog {
+  id                 Int      @id @default(autoincrement())
+  userId             Int      @map("user_id")
+  subjectId          Int      @map("subject_id")
+  actionType         String   @map("action_type")
+  hoursChanged       Int      @map("hours_changed")
+  predictedPercentage Float?  @map("predicted_percentage")
+  createdAt          DateTime @default(now()) @map("created_at")
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  subject Subject @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+
+  @@map("simulator_logs")
+}
