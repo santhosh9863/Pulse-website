@@ -96,8 +96,8 @@ export default function Hero() {
               <Image
                 src="/screenshots/logo.png"
                 alt="PULSE"
-                width={2120}
-                height={1192}
+                width={1254}
+                height={1254}
                 className="w-full h-auto block"
                 priority
                 quality={100}
