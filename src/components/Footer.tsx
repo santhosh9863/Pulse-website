@@ -119,6 +119,24 @@ export default function Footer() {
           <span>Designed for students.</span>
         </motion.div>
       </div>
+
+      {/* Developer Credit */}
+      <div className="max-w-6xl mx-auto px-6">
+        <div className="h-px bg-divider/50"></div>
+      </div>
+      <div className="max-w-6xl mx-auto px-6 py-5">
+        <p className="text-center text-xs text-slate-400">
+          Built by{' '}
+          <a
+            href="https://portfolio-nine-ebon-19.vercel.app"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-pulse-accent font-medium hover:text-pulse-accent-hover hover:underline underline-offset-4 transition-colors cursor-pointer"
+          >
+            Santhosh Krishna R
+          </a>
+        </p>
+      </div>
     </footer>
   );
 }
