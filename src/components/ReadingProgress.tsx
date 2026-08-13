@@ -22,7 +22,7 @@ export default function ReadingProgress() {
         className="h-full transition-[width] duration-150 ease-out"
         style={{
           width: `${progress * 100}%`,
-          background: 'linear-gradient(90deg, #4E7AC7, #73CFE0)',
+          background: 'linear-gradient(90deg, #0B2149, #2C4A85)',
         }}
       />
     </div>

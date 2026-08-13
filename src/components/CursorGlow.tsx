@@ -20,7 +20,7 @@ export default function CursorGlow() {
         width: 300,
         height: 300,
         background:
-          'radial-gradient(circle, rgba(78,122,199,0.08) 0%, transparent 70%)',
+          'radial-gradient(circle, rgba(11,33,73,0.08) 0%, transparent 70%)',
         borderRadius: '50%',
       }}
     />

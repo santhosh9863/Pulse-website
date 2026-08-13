@@ -119,7 +119,7 @@ export default function Hero() {
             className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight tracking-tight text-slate-900 mb-6"
           >
             <span className="block">Your attendance.</span>
-            <span className="block bg-gradient-to-r from-[#4E7AC7] via-[#5FAED5] to-[#73CFE0] bg-clip-text text-transparent">
+            <span className="block bg-gradient-to-r from-[#0B2149] via-[#24447C] to-[#41619C] bg-clip-text text-transparent">
               Under your control.
             </span>
           </motion.h1>

@@ -90,8 +90,8 @@ export default function Header() {
             whileTap={{ scale: 0.95 }}
             className="px-4 py-2 text-white text-sm font-semibold rounded-lg transition-all duration-250 shadow-sm flex items-center gap-1.5"
             style={{
-              background: 'linear-gradient(135deg, #4E7AC7, #73CFE0)',
-              boxShadow: '0 4px 12px rgba(78, 122, 199, 0.25), inset 0 1px 1px rgba(255,255,255,0.3)',
+              background: 'linear-gradient(135deg, #0B2149, #2C4A85)',
+              boxShadow: '0 4px 12px rgba(11, 33, 73, 0.25), inset 0 1px 1px rgba(255,255,255,0.3)',
             }}
           >
             <span>Get Access</span>

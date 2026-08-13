@@ -31,24 +31,24 @@ export default function HeroButtons() {
           whileTap={{ scale: 0.98 }}
           className="relative px-6 py-3 min-h-[56px] text-white font-semibold rounded-xl flex items-center justify-center gap-2 transition-all duration-250 overflow-hidden group"
           style={{
-            background: 'linear-gradient(135deg, #4E7AC7, #73CFE0)',
+            background: 'linear-gradient(135deg, #0B2149, #2C4A85)',
             border: '1px solid rgba(255,255,255,0.65)',
             boxShadow:
-              '0 10px 25px rgba(78,122,199,0.22), inset 0 1px 1px rgba(255,255,255,0.55)',
+              '0 10px 25px rgba(11,33,73,0.22), inset 0 1px 1px rgba(255,255,255,0.55)',
           }}
           onMouseEnter={(e) => {
             e.currentTarget.style.boxShadow =
-              '0 16px 32px rgba(78,122,199,0.28), inset 0 1px 1px rgba(255,255,255,0.55)';
+              '0 16px 32px rgba(11,33,73,0.28), inset 0 1px 1px rgba(255,255,255,0.55)';
           }}
           onMouseLeave={(e) => {
             e.currentTarget.style.boxShadow =
-              '0 10px 25px rgba(78,122,199,0.22), inset 0 1px 1px rgba(255,255,255,0.55)';
+              '0 10px 25px rgba(11,33,73,0.22), inset 0 1px 1px rgba(255,255,255,0.55)';
           }}
         >
           <div
             className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-250"
             style={{
-              background: 'linear-gradient(135deg, #3D68B3, #5CBACD)',
+              background: 'linear-gradient(135deg, #081A3A, #1E3C70)',
             }}
           />
           <span className="relative z-10">

@@ -7,12 +7,12 @@
   --foreground: #20242c;
   --muted-text: #727887;
   --divider: #dde3ec;
-  --pulse-accent: #4e7ac7;
-  --pulse-accent-hover: #3d68b3;
-  --pulse-accent-light: #73cfe0;
-  --pulse-active-bg: #dce7f9;
+  --pulse-accent: #0b2149;
+  --pulse-accent-hover: #081a3a;
+  --pulse-accent-light: #2c4a85;
+  --pulse-active-bg: #e6ebf5;
   --pulse-soft: #eceff5;
-  --pulse-muted-blue: #d7e4f6;
+  --pulse-muted-blue: #d9e1f0;
   --pulse-green: #67c26f;
   --pulse-green-soft: #e5f5e7;
 }
@@ -72,11 +72,11 @@ body {
 }
 
 @keyframes soft-glow {
-  0%, 100% { box-shadow: 0 0 20px rgba(78, 122, 199, 0.06); }
-  50% { box-shadow: 0 0 30px rgba(78, 122, 199, 0.1); }
+  0%, 100% { box-shadow: 0 0 20px rgba(11, 33, 73, 0.06); }
+  50% { box-shadow: 0 0 30px rgba(11, 33, 73, 0.1); }
 }
 
 ::-webkit-scrollbar { width: 8px; height: 8px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: rgba(78, 122, 199, 0.4); border-radius: 4px; }
-::-webkit-scrollbar-thumb:hover { background: rgba(78, 122, 199, 0.6); }
+::-webkit-scrollbar-thumb { background: rgba(11, 33, 73, 0.4); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(11, 33, 73, 0.6); }
